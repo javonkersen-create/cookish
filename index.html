@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>cook.ish</title>
+  <!-- Google Fonts: feminine & modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Swiper CSS for Carousel -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      overflow-x: hidden;
+    }
+
+    /* ========== LOADING SCREEN ========== */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    
+    .loading-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .loader {
+      text-align: center;
+    }
+    
+    .loader .cookie-icon {
+      font-size: 4rem;
+      animation: bounce 1s ease-in-out infinite;
+      display: inline-block;
+    }
+    
+    .loader p {
+      margin-top: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: #000;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+    }
+    
+    .navbar.visible {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .logo span {
+      font-style: italic;
+      font-size: 20px;
+      margin-left: 10px;
+    }
+
+    .logo img {
+        border-radius: 300px;
+        width: 50px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: #000;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-order {
+      background: #000;
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+    }
+    
+    .nav-order:hover {
+      background: #2c2c2c;
+      transform: translateY(-2px);
+    }
+    
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #000;
+    }
+    
+    /* ========== HERO SECTION - BRIGHTER MONOCHROME ========== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    
+    .parallax-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      will-change: transform;
+    }
+    
+    .layer-1 {
+      background-image: url('header.jpeg');
+      background-position: top;
+      background-size: cover;
+      filter: grayscale(100%) brightness(0.65);
+      transform: scale(1.05);
+    }
+    
+    .layer-2 {
+      background-image: url('https://images.unsplash.com/photo-1484723091739-30a097e8f929?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      filter: grayscale(100%) brightness(0.55);
+      opacity: 0.4;
+      mix-blend-mode: overlay;
+    }
+    
+    .layer-3 {
+      background: radial-gradient(circle at 30% 40%, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
+    }
+    
+    .hero-content-center {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      padding: 2rem;
+      animation: fadeInUp 1.2s ease-out;
+    }
+    
+    .hero-content-center .tag {
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #f8f8f8;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-content-center h1 {
+      font-size: 5rem;
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero-content-center h1 span {
+      font-style: italic;
+      font-weight: 400;
+      color: #f0f0f0;
+    }
+    
+    .hero-content-center p {
+      font-size: 1.2rem;
+      color: #fafafa;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.15);
+    }
+    
+    .hero-buttons .btn {
+      display: inline-block;
+      background: #fff;
+      color: #000;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 0 0.5rem;
+    }
+    
+    .hero-buttons .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid #fff;
+    }
+    
+    .hero-buttons .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+    
+    .hero-buttons .btn-outline:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    /* ========== MARQUEE PROMO ========== */
+    .marquee-section {
+      background: #000;
+      padding: 1rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 20;
+    }
+    
+    .marquee {
+      display: flex;
+      white-space: nowrap;
+      animation: marqueeScroll 25s linear infinite;
+      gap: 3rem;
+    }
+    
+    .marquee span {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #fff;
+      text-transform: uppercase;
+      padding: 0 1.5rem;
+    }
+    
+    .marquee span i {
+      font-style: normal;
+      color: #d4c4aa;
+      margin: 0 0.8rem;
+    }
+    
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    /* section titles */
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+      color: #000;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: #000;
+      transition: width 0.4s ease;
+    }
+    .section-title:hover::after {
+      width: 100%;
+    }
+    
+    /* ========== ABOUT SECTION ========== */
+    .about-section {
+      padding: 6rem 5%;
+      background: #faf9f8;
+      position: relative;
+      z-index: 2;
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      align-items: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    
+    .about-text {
+      flex: 1;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    
+    .about-text.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .about-text p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #2e2e2e;
+      margin-top: 1rem;
+    }
+    
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      margin-top: 1.5rem;
+      font-size: 1.3rem;
+      color: #5a5a5a;
+    }
+    
+    .about-img {
+      flex: 1;
+      height: 380px;
+      border-radius: 32px;
+      background-image: url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%);
+      transition: filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+    }
+    
+    .about-section.in-view .about-img {
+      filter: grayscale(0%);
+    }
+    
+    /* ========== PRODUCTS SECTION ========== */
+    .products-section {
+      padding: 6rem 5%;
+      background: #fff;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .products-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    
+    .product-card {
+      background: #fff;
+      width: 280px;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      transform: translateY(30px);
+      opacity: 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+      border: 1px solid #efefef;
+    }
+    
+    .product-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-16px) scale(1.03);
+      box-shadow: 0 35px 45px -20px rgba(0,0,0,0.25);
+      border-color: #ccc;
+    }
+    
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    
+    .product-card:hover .product-info h3 {
+      letter-spacing: 1px;
+    }
+    
+    .product-card:hover .order-link {
+      transform: translateX(8px);
+      color: #4a3e32;
+      border-bottom-color: #4a3e32;
+    }
+    
+    .product-img {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      transition: all 0.5s ease;
+    }
+    
+    .product-info {
+      padding: 1.5rem;
+    }
+    
+    .product-info h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      transition: letter-spacing 0.3s ease;
+    }
+    
+    .price {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0.7rem 0;
+      color: #000;
+    }
+    
+    .order-link {
+      color: #000;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1.5px solid #000;
+      display: inline-block;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    /* ========== CAROUSEL SECTION ========== */
+    .carousel-section {
+      padding: 6rem 5%;
+      background: #f6f4f2;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .carousel-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .swiper {
+      width: 100%;
+      padding: 2rem 0;
+    }
+    
+    .swiper-slide {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .swiper-slide:hover {
+      transform: scale(1.02);
+    }
+    
+    .carousel-image {
+      width: 100%;
+      height: 400px;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(0.4);
+      transition: filter 0.4s ease;
+    }
+    
+    .swiper-slide:hover .carousel-image {
+      filter: grayscale(0);
+    }
+    
+    .swiper-button-prev, .swiper-button-next {
+      color: #000;
+      background: rgba(255,255,255,0.8);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      backdrop-filter: blur(4px);
+    }
+    
+    .swiper-button-prev::after, .swiper-button-next::after {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    
+    .swiper-pagination-bullet {
+      background: #000;
+      opacity: 0.5;
+    }
+    
+    .swiper-pagination-bullet-active {
+      background: #000;
+      opacity: 1;
+    }
+    
+    /* ========== SERVICES CARDS ========== */
+    .services-section {
+      padding: 6rem 5%;
+      background: #fff;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .services-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    
+    .service-card {
+      background: #fff;
+      width: 280px;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      text-align: center;
+      transition: all 0.4s ease;
+      transform: translateY(30px);
+      opacity: 0;
+      border: 1px solid #efefef;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+    
+    .service-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 40px -18px rgba(0,0,0,0.2);
+      border-color: #ddd;
+    }
+    
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+    
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .service-card p {
+      color: #5a5a5a;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+    
+    /* ========== TESTIMONIAL SECTION - WITH THUMBNAIL IMAGES ========== */
+    .testimonial-section {
+      padding: 6rem 5%;
+      background: #faf9f8;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .testimonial-swiper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+    }
+    
+    .testimonial-card {
+      background: #fff;
+      border-radius: 32px;
+      padding: 2rem;
+      margin: 0 1rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0f0;
+      text-align: center;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 45px -15px rgba(0,0,0,0.15);
+    }
+    
+    .testimonial-card p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #2c2c2c;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+    
+    .customer-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #000;
+      margin-bottom: 0.3rem;
+    }
+    
+    .customer-location {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 1rem;
+    }
+    
+    /* Thumbnail gambar bukti */
+    .proof-thumbnails {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .proof-thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid #eee;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .proof-thumb:hover {
+      transform: scale(1.1);
+      border-color: #000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* ========== POPUP MODAL ========== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.92);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    
+    .modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.3);
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: #fff;
+      font-size: 3rem;
+      cursor: pointer;
+      font-weight: 300;
+      transition: transform 0.2s;
+      z-index: 10001;
+    }
+    
+    .modal-close:hover {
+      transform: scale(1.1);
+    }
+    
+    /* article section */
+    .article-section {
+      padding: 6rem 5%;
+      background: #f6f4f2;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .article-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .article-text {
+      flex: 1.5;
+      transform: translateX(-30px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+    
+    .article-text.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    
+    .article-text h3 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    
+    .article-text p {
+      line-height: 1.7;
+      color: #2c2c2c;
+    }
+    
+    .article-img {
+      flex: 1;
+      height: 280px;
+      background: url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover;
+      border-radius: 48px;
+      filter: grayscale(0.4);
+      transition: all 0.5s;
+      transform: translateX(30px);
+      opacity: 0;
+    }
+    
+    .article-img.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    
+    /* footer */
+    footer {
+      background: #000;
+      color: #f0f0f0;
+      padding: 3rem 5% 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    
+    .footer-col p, .footer-col a {
+      color: #cbcbcb;
+      text-decoration: none;
+      line-height: 1.6;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-icons span {
+      font-size: 1.6rem;
+      cursor: default;
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2a2a2a;
+      font-size: 0.8rem;
+    }
+    
+    .fade-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 900px) {
+      .hero-content-center h1 {
+        font-size: 3rem;
+      }
+      .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .section-title {
+        text-align: center;
+        display: block;
+      }
+      .about-grid, .article-wrapper {
+        flex-direction: column;
+        text-align: center;
+      }
+      .menu-btn {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transition: right 0.4s ease;
+        padding: 2rem;
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .carousel-image {
+        height: 280px;
+      }
+      .testimonial-card {
+        margin: 0 0.5rem;
+      }
+      .proof-thumb {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader">
+    <div class="cookie-icon">🍪</div>
+    <p>cook.ish</p>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo"><img src="images.png" alt=""><span>Cook.ish</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☾</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Cookies</a>
+    <a href="#carousel">Gallery</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#products" class="nav-order">Order →</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION with brighter monochrome -->
+<section id="home" class="hero">
+  <div class="parallax-layer layer-1" id="layer1"></div>
+  <div class="parallax-layer layer-2" id="layer2"></div>
+  <div class="parallax-layer layer-3" id="layer3"></div>
+  <div class="hero-content-center">
+    <div class="tag">✦ Jakarta bakery cook.ish ✦</div>
+    <h1>cook.<span>ish</span><br>website</h1>
+    <p>Where minimalism meets flavor, handcrafted cookies with a modern style. Every bite, a statement.</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn">Shop cookies</a>
+      <a href="#about" class="btn btn-outline">Our story</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE PROMO -->
+<div class="marquee-section">
+  <div class="marquee">
+    <span>✨ FREE SHIPPING ON ORDERS 150.000+ ✨</span>
+    <span><i>•</i> BUY 3 FREE ON ALL BOXES <i>•</i></span>
+    <span>✨ NEW: S'mores COOKIE — LIMITED EDITION ✨</span>
+    <span><i>•</i> BOX SET — 5% OFF <i>•</i></span>
+    <span>✨ FREE SHIPPING ON ORDERS 150.000+ ✨</span>
+    <span><i>•</i> BUY 3 FREE ON ALL BOXES <i>•</i></span>
+    <span>✨ NEW: S'mores COOKIE — LIMITED EDITION ✨</span>
+    <span><i>•</i> BOX SET — 5% OFF <i>•</i></span>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section">
+  <div class="about-grid">
+    <div class="about-text fade-scroll">
+      <h2 class="section-title">about us</h2>
+      <p>cook.ish was born out of a love of simplicity and elegance. I'm Jeveline—a baker, artist, and believer that cookies can be both nostalgic and modern. Each recipe is created in my small atelier, using organic ingredients and a unique aesthetic.</p>
+      <p>The cookies I create aren't just a quick bite, but rather a bite filled with memories and beauty in every flavor, a favorite of many.</p>
+      <div class="signature">— Jeveline, founder & baker</div>
+    </div>
+    <div class="about-img"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="products-section">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <h2 class="section-title" style="display: inline-block;">our signature cookies</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-scroll"><div class="product-img" style="background-image: url('theog.jpg');"></div><div class="product-info"><h3>The Original</h3><p>Dark cocoa, 72% chocolate chunks, sea salt.</p><div class="price">15.000 / pcs</div><a href="http://wa.me/62817789112" class="order-link">order →</a></div></div>
+    <div class="product-card fade-scroll"><div class="product-img" style="background-image: url('s\'mores.jpg');"></div><div class="product-info"><h3>S'Mores</h3><p>Madagascar vanilla bean, white chocolate drizzle.</p><div class="price">15.000 / pcs</div><a href="http://wa.me/62817789112" class="order-link">order →</a></div></div>
+    <div class="product-card fade-scroll"><div class="product-img" style="background-image: url('monster.jpg');"></div><div class="product-info"><h3>Cookie Monster</h3><p>Ceremonial matcha, white sesame, subtle sweetness.</p><div class="price">15.000 / pcs</div><a href="http://wa.me/62817789112" class="order-link">order →</a></div></div>
+  </div>
+</section>
+
+<!-- CAROUSEL SECTION - FIXED: all 6 slides will display properly -->
+<section id="carousel" class="carousel-section">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 class="section-title" style="display: inline-block;">cookie moments</h2>
+    <p style="margin-top: 1rem; color: #5a5a5a;">Behind the scenes & our beautiful creations</p>
+  </div>
+  <div class="carousel-container">
+    <div class="swiper gallerySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><div class="carousel-image" style="background-image: url('kej1.jpg');"></div></div>
+        <div class="swiper-slide"><div class="carousel-image" style="background-image: url('kej2.jpg');"></div></div>
+        <div class="swiper-slide"><div class="carousel-image" style="background-image: url('kej3.jpg');"></div></div>
+        <div class="swiper-slide"><div class="carousel-image" style="background-image: url('kej4.jpeg');"></div></div>
+        <div class="swiper-slide"><div class="carousel-image" style="background-image: url('kej5.jpeg');"></div></div>
+        <div class="swiper-slide"><div class="carousel-image" style="background-image: url('kej6.jpeg');"></div></div>
+      </div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES CARDS -->
+<section id="services" class="services-section">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <h2 class="section-title" style="display: inline-block;">our services</h2>
+    <p style="margin-top: 1rem; color: #5a5a5a;">What we offer beyond cookies</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-scroll"><div class="service-icon">🎂</div><h3>Custom Orders</h3><p>Personalized cookie boxes for weddings, birthdays, and special events.</p></div>
+    <div class="service-card fade-scroll"><div class="service-icon">📦</div><h3>Worldwide Shipping</h3><p>We ship globally with special eco-friendly packaging.</p></div>
+    <div class="service-card fade-scroll"><div class="service-icon">🎁</div><h3>Gift Sets</h3><p>Curated gift boxes with our signature cookies.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL SECTION - WITH THUMBNAIL IMAGES (bukan link) -->
+<section id="testimonials" class="testimonial-section">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <h2 class="section-title" style="display: inline-block;">what our customers say</h2>
+    <p style="margin-top: 1rem; color: #5a5a5a;">Loved by cookie lovers around the world</p>
+  </div>
+  <div class="testimonial-swiper">
+    <div class="swiper testimonialSwiper">
+      <div class="swiper-wrapper">
+        <!-- Testimonial 1 dengan thumbnail gambar -->
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <p>"Freshly Baked from Cook.ish, Fav cookie"</p>
+            <div class="customer-name">tdcn_sm</div>
+            <div class="customer-location">Jakarta, Indonesia</div>
+            <div class="proof-thumbnails">
+              <div class="proof-thumb" data-image="testi1.jpeg" style="background-image: url('testi1.jpeg');"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 2 -->
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <p>"Smores & Korean milky strawberry for satisfy my sweet tooth yummy!"</p>
+            <div class="customer-name">Adwiandra</div>
+            <div class="customer-location">Jakarta, Indonesia</div>
+            <div class="proof-thumbnails">
+              <div class="proof-thumb" data-image="testi2.jpeg" style="background-image: url('testi2.jpeg');"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 3 -->
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <p>"Thank Youuu"</p>
+            <div class="customer-name">slnzkey</div>
+            <div class="customer-location">Jakarta, Indonesia</div>
+            <div class="proof-thumbnails">
+              <div class="proof-thumb" data-image="testi3.jpeg" style="background-image: url('testi3.jpeg');"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 4 -->
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <p>"Cookies yang ini enak bangett"</p>
+            <div class="customer-name">Kehliy</div>
+            <div class="customer-location">Jakarta, Indonesia</div>
+            <div class="proof-thumbnails">
+              <div class="proof-thumb" data-image="testi4.jpeg" style="background-image: url('testi4.jpeg');"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial 5 -->
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <p>"aint no hungry at Jakarta jam no more with cookish jkt"</p>
+            <div class="customer-name">gilbert pradipta</div>
+            <div class="customer-location">Jakarta, Indonesia</div>
+            <div class="proof-thumbnails">
+              <div class="proof-thumb" data-image="testi5.jpeg" style="background-image: url('testi5.jpeg');"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP MODAL -->
+<div id="imageModal" class="modal">
+  <span class="modal-close">&times;</span>
+  <div class="modal-content">
+    <img id="modalImage" src="" alt="Cookie proof">
+  </div>
+</div>
+
+<!-- Article Section -->
+<section id="article" class="article-section">
+  <div class="article-wrapper">
+    <div class="article-text fade-scroll"><h3 class="section-title" style="margin-bottom: 1rem;">the art of cookies</h3><p>Cookies are small, sweet baked snacks that originated in Persia (modern-day Iran) around the 7th century. At that time, sugar became more widely available and began to be used in baking. Bakers would place small portions of dough in the oven to test the temperature before baking larger cakes. These small test pieces eventually became known as cookies because they were tasty and easy to make.</p><p>As trade and exploration expanded, cookies spread throughout Europe and later to the rest of the world. By the 17th to 19th centuries, cookies became popular in countries such as the Netherlands, England, and the United States. Today, cookies come in many varieties and flavors, including chocolate chip, oatmeal, and butter cookies, making them one of the most popular snacks worldwide. 🍪</p></div>
+    <div class="article-img fade-scroll"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content"><div class="footer-col"><h4>cook.ish</h4><p>luxury cookies<br>by Jeveline, for minimalists & sweet souls</p></div><div class="footer-col"><h4>contact</h4><p>hcookish@gmail.com<br>+62 817 789 112<br>Jakarta / worldwide shipping</p></div><div class="footer-col"><h4>follow our cookie diary</h4><div class="social-icons"><span>📷</span> <span>♡</span> <span>𝕏</span> <span>🖤</span></div><p style="margin-top: 1rem;">#cookish</p></div></div>
+  <div class="copyright">© 2026 cook.ish — all rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Hide loading screen after page load
+  window.addEventListener('load', () => {
+    const loadingScreen = document.getElementById('loadingScreen');
+    setTimeout(() => {
+      loadingScreen.classList.add('hide');
+      setTimeout(() => { loadingScreen.style.display = 'none'; }, 600);
+    }, 800);
+  });
+  
+  // Initialize Gallery Swiper - FIXED: ensure slidesPerView is set correctly
+  const gallerySwiper = new Swiper('.gallerySwiper', {
+    loop: true,
+    autoplay: { delay: 4000, disableOnInteraction: false },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    slidesPerView: 1,
+    spaceBetween: 30,
+    speed: 800,
+    breakpoints: {
+      768: { slidesPerView: 2, spaceBetween: 20 },
+      1024: { slidesPerView: 3, spaceBetween: 30 }
+    }
+  });
+  
+  // Initialize Testimonial Swiper
+  const testimonialSwiper = new Swiper('.testimonialSwiper', {
+    loop: true,
+    autoplay: { delay: 5000, disableOnInteraction: false },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    slidesPerView: 1,
+    spaceBetween: 30,
+    breakpoints: { 
+      768: { slidesPerView: 2, spaceBetween: 20 },
+      1024: { slidesPerView: 3, spaceBetween: 30 } 
+    },
+    speed: 600,
+  });
+  
+  // POPUP MODAL for testimonial thumbnail images (bukan link, tapi gambar yang bisa diklik)
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImage');
+  const closeModal = document.querySelector('.modal-close');
+  
+  // Event listener untuk semua thumbnail gambar
+  document.querySelectorAll('.proof-thumb').forEach(thumb => {
+    thumb.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const imgUrl = thumb.getAttribute('data-image');
+      if (imgUrl) {
+        modalImg.src = imgUrl;
+        modal.classList.add('active');
+      }
+    });
+  });
+  
+  // Close modal ketika klik close button
+  closeModal.addEventListener('click', () => {
+    modal.classList.remove('active');
+    setTimeout(() => { modalImg.src = ''; }, 300);
+  });
+  
+  // Close modal ketika klik background
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+      setTimeout(() => { modalImg.src = ''; }, 300);
+    }
+  });
+  
+  // Close modal dengan tombol ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      modal.classList.remove('active');
+      setTimeout(() => { modalImg.src = ''; }, 300);
+    }
+  });
+  
+  // Parallax effect
+  const layer1 = document.getElementById('layer1'), layer2 = document.getElementById('layer2'), layer3 = document.getElementById('layer3');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    if (layer1) { layer1.style.transform = `translateY(${scrolled * 0.2}px) scale(1.05)`; layer2.style.transform = `translateY(${scrolled * 0.35}px) scale(1.02)`; layer3.style.transform = `translateY(${scrolled * 0.1}px)`; }
+  });
+  
+  // Navbar appear
+  const navbar = document.getElementById('navbar'), hero = document.getElementById('home');
+  function checkNavbar() { if (hero && window.scrollY > hero.offsetHeight - 100) navbar.classList.add('visible'); else navbar.classList.remove('visible'); }
+  window.addEventListener('scroll', checkNavbar); window.addEventListener('load', checkNavbar);
+  
+  // About section monochrome to color
+  const aboutSection = document.getElementById('about');
+  function checkAboutInView() { if (aboutSection) { const rect = aboutSection.getBoundingClientRect(); if (rect.top < window.innerHeight - 100 && rect.bottom > 100) aboutSection.classList.add('in-view'); else aboutSection.classList.remove('in-view'); } }
+  window.addEventListener('scroll', checkAboutInView); window.addEventListener('load', checkAboutInView);
+  
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+  if (menuBtn) { menuBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☾'; }); }
+  document.querySelectorAll('.nav-links a').forEach(link => { link.addEventListener('click', () => { navLinks.classList.remove('active'); if (menuBtn) menuBtn.textContent = '☾'; }); });
+  
+  // Intersection Observer
+  const fadeElements = document.querySelectorAll('.fade-scroll');
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.2 });
+  fadeElements.forEach(el => observer.observe(el));
+  document.querySelectorAll('.about-text, .article-text, .article-img, .product-card, .service-card').forEach(el => { if (!el.classList.contains('fade-scroll')) { el.classList.add('fade-scroll'); observer.observe(el); } });
+  
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const targetId = this.getAttribute('href'); if (targetId === "#" || targetId === "") return; const target = document.querySelector(targetId); if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); });
+  
+  // Duplicate marquee
+  const marquee = document.querySelector('.marquee'); if (marquee) marquee.innerHTML = marquee.innerHTML + marquee.innerHTML;
+</script>
+</body>
+</html>
